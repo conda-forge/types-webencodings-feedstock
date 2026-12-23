@@ -2,45 +2,50 @@
 schema_version: 1
 
 context:
-  version: "0.6.0.20261104"
+  version: "0.6.0.20261223"
 
 package:
   name: types-webencodings
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/t/types-webencodings/types_webencodings-${{ version }}.tar.gz
-  sha256: 3021d7ea7011a4a51a43b2dc4c0e4856c8d9b1bb1a1a3d2500ab177224225b08
+  url: https://files.pythonhosted.org/packages/source/t/types-webencodings/types_webencodings-${{ version }}.tar.gz
+  sha256: adf19d22e9b37edcedab7f24a263e2f35a090e978e939b23a218d0bd62a7ba13
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
 
 requirements:
   host:
-    - python ${{ python_min }}.*
-    - setuptools >=77.0.3
     - pip
+    - python ${{ python_min }}.*
+    - setuptools >=82.0.1
   run:
     - python >=${{ python_min }}
 
 tests:
   - package_contents:
-      files:
-        - site-packages/webencodings-stubs/*.pyi
-        - site-packages/webencodings-stubs/__init__.pyi
-  - requirements:
-      run:
-        - pip
-        - python ${{ python_min }}.*
-    script: pip check
+      strict: true
+      site_packages:
+        - webencodings-stubs/*.pyi
+        - webencodings-stubs/{py.typed,METADATA.toml}
+        - types_webencodings-${{ version }}.dist-info/**
+  - python:
+      imports: []
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
+
 about:
   summary: Typing stubs for webencodings
   license: Apache-2.0
   license_file: LICENSE
-  homepage: https://github.com/python/typeshed
+  homepage: https://pypi.org/project/types-webencodings
+  repository: https://github.com/python/typeshed/tree/main/stubs/webencodings
 
 extra:
   recipe-maintainers:

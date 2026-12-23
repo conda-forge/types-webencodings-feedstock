@@ -3,11 +3,13 @@ About types-webencodings-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/types-webencodings-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/python/typeshed
+Home: https://pypi.org/project/types-webencodings
 
 Package license: Apache-2.0
 
 Summary: Typing stubs for webencodings
+
+Development: https://github.com/python/typeshed/tree/main/stubs/webencodings
 
 Current build status
 ====================
