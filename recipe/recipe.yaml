@@ -30,7 +30,7 @@ tests:
   - package_contents:
       strict: true
       site_packages:
-        - webencodings-stubs/__init__.pyi
+        - webencodings-stubs/*.pyi
         - webencodings-stubs/{py.typed,METADATA.toml}
         - types_webencodings-${{ version }}.dist-info/**
   - python:
