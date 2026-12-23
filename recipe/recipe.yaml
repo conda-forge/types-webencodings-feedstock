@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.6.0.20261104"
+  version: "0.6.0.20261223"
 
 package:
   name: types-webencodings
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/t/types-webencodings/types_webencodings-${{ version }}.tar.gz
-  sha256: 3021d7ea7011a4a51a43b2dc4c0e4856c8d9b1bb1a1a3d2500ab177224225b08
+  sha256: adf19d22e9b37edcedab7f24a263e2f35a090e978e939b23a218d0bd62a7ba13
 
 build:
   number: 0
